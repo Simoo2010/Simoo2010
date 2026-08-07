@@ -6,13 +6,13 @@
 <!--START_SECTION:waka-->
 
 ```txt
-Total Time: 149 hrs 26 mins
+Total Time: 149 hrs 46 mins
 
-Python       58 hrs 50 mins        █████████▓░░░░░░░░░░░░░░░   39.23 %
-C            31 hrs 21 mins        █████▒░░░░░░░░░░░░░░░░░░░   20.91 %
-CSS          26 hrs 4 mins         ████▒░░░░░░░░░░░░░░░░░░░░   17.38 %
-HTML         14 hrs 30 mins        ██▒░░░░░░░░░░░░░░░░░░░░░░   09.68 %
-JavaScript   8 hrs 13 mins         █▒░░░░░░░░░░░░░░░░░░░░░░░   05.48 %
+Python       58 hrs 50 mins        █████████▓░░░░░░░░░░░░░░░   39.14 %
+C            31 hrs 21 mins        █████▒░░░░░░░░░░░░░░░░░░░   20.86 %
+CSS          26 hrs 4 mins         ████▒░░░░░░░░░░░░░░░░░░░░   17.34 %
+HTML         14 hrs 30 mins        ██▒░░░░░░░░░░░░░░░░░░░░░░   09.66 %
+JavaScript   8 hrs 13 mins         █▒░░░░░░░░░░░░░░░░░░░░░░░   05.47 %
 ```
 
 <!--END_SECTION:waka-->
