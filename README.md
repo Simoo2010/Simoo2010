@@ -4,23 +4,23 @@
 ![](https://streak-stats.demolab.com/?user=Simoo2010&theme=dark&hide_border=false)<br/>
 
 <!--START_SECTION:waka-->
-![Profile Views](http://img.shields.io/badge/Profile%20Views-41-blue?style=flat)
+![Code Time](http://img.shields.io/badge/Code%20Time-159%20hrs%2016%20mins-blue?style=flat)
 
-**I Mostly Code in HTML** 
+📊 **This Week I Spent My Time On** 
 
 ```text
-HTML                     4 repos             ███████████░░░░░░░░░░░░░░   44.44 % 
-C++                      3 repos             ████████░░░░░░░░░░░░░░░░░   33.33 % 
-CSS                      1 repo              ███░░░░░░░░░░░░░░░░░░░░░░   11.11 % 
-C                        1 repo              ███░░░░░░░░░░░░░░░░░░░░░░   11.11 % 
+💬 Programming Languages: 
+Go                       42 mins             ████████████████░░░░░░░░░   63.45 % 
+C++                      12 mins             ████░░░░░░░░░░░░░░░░░░░░░   17.90 % 
+Objective-C              9 mins              ███░░░░░░░░░░░░░░░░░░░░░░   13.81 % 
+Java Properties          3 mins              █░░░░░░░░░░░░░░░░░░░░░░░░   04.84 % 
+```
+
+🤖 **AI Coding This Week** 
+
+```text
+No AI Coding Activity Tracked This Week
 ```
 
 
-
-**Timeline**
-
-![Lines of Code chart](https://raw.githubusercontent.com/Simoo2010/Simoo2010/main/assets/bar_graph.png)
-
-
- Last Updated on 08/12/2026 17:37:49 UTC
 <!--END_SECTION:waka-->
