@@ -4,17 +4,15 @@
 ![](https://streak-stats.demolab.com/?user=Simoo2010&theme=dark&hide_border=false)<br/>
 
 <!--START_SECTION:waka-->
-![Code Time](http://img.shields.io/badge/Code%20Time-159%20hrs%2016%20mins-blue?style=flat)
 
-📊 **This Week I Spent My Time On** 
+```txt
+Total Time: 160 hrs 25 mins
 
-```text
-💬 Programming Languages: 
-Go                       42 mins             ████████████████░░░░░░░░░   63.45 % 
-C++                      12 mins             ████░░░░░░░░░░░░░░░░░░░░░   17.90 % 
-Objective-C              9 mins              ███░░░░░░░░░░░░░░░░░░░░░░   13.81 % 
-Java Properties          3 mins              █░░░░░░░░░░░░░░░░░░░░░░░░   04.84 % 
+Python          58 hrs 51 mins  █████████░░░░░░░░░░░░░░░░   36.68 %
+C               31 hrs 22 mins  █████░░░░░░░░░░░░░░░░░░░░   19.55 %
+CSS             26 hrs 06 mins  ████░░░░░░░░░░░░░░░░░░░░░   16.26 %
+HTML            16 hrs 18 mins  ███░░░░░░░░░░░░░░░░░░░░░░   10.16 %
+JavaScript      8 hrs 13 mins   █░░░░░░░░░░░░░░░░░░░░░░░░   05.12 %
 ```
-
 
 <!--END_SECTION:waka-->
