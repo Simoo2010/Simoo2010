@@ -4,28 +4,96 @@ on:
     - cron: "0 0 * * *"
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   update-readme:
-    name: Update Readme with Metrics
+    name: Update Readme with All-Time Language Stats
     runs-on: ubuntu-latest
     steps:
-      - uses: anmol098/waka-readme-stats@master
-        with:
-          WAKATIME_API_KEY: ${{ secrets.WAKATIME_API_KEY }}
-          GH_TOKEN: ${{ secrets.GH_TOKEN }}
-          SHOW_TOTAL_CODE_TIME: "True"
-          SHOW_LANGUAGE: "True"
-          SHOW_AI_CODING: "False"
-          SHOW_AI_CODE_TIME: "False"
-          SHOW_TIMEZONE: "False"
-          SHOW_EDITORS: "False"
-          SHOW_PROJECTS: "False"
-          SHOW_OS: "False"
-          SHOW_LINES_OF_CODE: "False"
-          SHOW_LANGUAGE_PER_REPO: "False"
-          SHOW_LOC_CHART: "False"
-          SHOW_DAYS_OF_WEEK: "False"
-          SHOW_PROFILE_VIEWS: "False"
-          SHOW_SHORT_INFO: "False"
-          SHOW_UPDATED_DATE: "False"
-          SHOW_COMMIT: "False"
+      - uses: actions/checkout@v4
+
+      - name: Update README with all-time WakaTime language stats
+        env:
+          WAKATIME_TOKEN: ${{ secrets.WAKATIME_API_KEY }}
+          WAKA_START_DATE: "2024-11-15"
+        run: |
+          python3 - << 'EOF'
+          import datetime, json, os, urllib.error, urllib.parse, urllib.request
+
+          token = os.environ["WAKATIME_TOKEN"].strip()
+          start_dt = datetime.date.fromisoformat(os.environ.get("WAKA_START_DATE", "2024-11-15"))
+          end_dt = datetime.date.today()
+
+          def fetch_summaries(start_str, end_str):
+              base = "https://wakatime.com/api/v1/users/current/summaries"
+              params = urllib.parse.urlencode({"start": start_str, "end": end_str})
+              req = urllib.request.Request(
+                  f"{base}?{params}",
+                  headers={"Authorization": f"Bearer {token}", "User-Agent": "github-readme-waka"},
+              )
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as resp:
+                      return json.loads(resp.read().decode("utf-8"))
+              except urllib.error.HTTPError:
+                  params_key = urllib.parse.urlencode({"start": start_str, "end": end_str, "api_key": token})
+                  req2 = urllib.request.Request(
+                      f"{base}?{params_key}",
+                      headers={"User-Agent": "github-readme-waka"},
+                  )
+                  with urllib.request.urlopen(req2, timeout=30) as resp:
+                      return json.loads(resp.read().decode("utf-8"))
+
+          totals_sec = {}
+          total_sec = 0.0
+          cur = start_dt
+
+          while cur <= end_dt:
+              chunk_end = min(cur + datetime.timedelta(days=89), end_dt)
+              payload = fetch_summaries(cur.isoformat(), chunk_end.isoformat())
+              for day in payload.get("data", []):
+                  total_sec += float(day.get("grand_total", {}).get("total_seconds", 0))
+                  for lang in day.get("languages", []):
+                      name = lang.get("name")
+                      sec = float(lang.get("total_seconds", 0))
+                      if name:
+                          totals_sec[name] = totals_sec.get(name, 0.0) + sec
+              cur = chunk_end + datetime.timedelta(days=1)
+
+          def fmt_hm(seconds):
+              mins = int(round(seconds / 60))
+              hrs, rem = divmod(mins, 60)
+              return f"{hrs} hrs {rem:02d} mins"
+
+          top_langs = sorted(totals_sec.items(), key=lambda x: x[1], reverse=True)[:5]
+          lines = [
+              "```txt",
+              f"Total Time: {fmt_hm(total_sec)}",
+              "",
+          ]
+          for name, sec in top_langs:
+              pct = (sec / total_sec * 100) if total_sec > 0 else 0.0
+              filled = int(round((pct / 100.0) * 25))
+              bar = "█" * filled + "░" * (25 - filled)
+              lines.append(f"{name:<15} {fmt_hm(sec):<15} {bar}   {pct:05.2f} %")
+          lines.append("```")
+          block = "\n".join(lines)
+
+          with open("README.md", "r", encoding="utf-8") as f:
+              readme = f.read()
+
+          s_tag, e_tag = "<!--START_SECTION:waka-->", "<!--END_SECTION:waka-->"
+          before, rest = readme.split(s_tag, 1)
+          _, after = rest.split(e_tag, 1)
+
+          with open("README.md", "w", encoding="utf-8") as f:
+              f.write(f"{before}{s_tag}\n\n{block}\n\n{e_tag}{after}")
+          EOF
+
+      - name: Commit and push README.md
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          git diff --staged --quiet || (git commit -m "Update all-time WakaTime stats" && git push)
