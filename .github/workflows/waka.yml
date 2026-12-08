@@ -15,6 +15,8 @@ jobs:
           GH_TOKEN: ${{ secrets.GH_TOKEN }}
           SHOW_TOTAL_CODE_TIME: "True"
           SHOW_LANGUAGE: "True"
+          SHOW_AI_CODING: "False"
+          SHOW_AI_CODE_TIME: "False"
           SHOW_TIMEZONE: "False"
           SHOW_EDITORS: "False"
           SHOW_PROJECTS: "False"
