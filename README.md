@@ -4,15 +4,23 @@
 ![](https://streak-stats.demolab.com/?user=Simoo2010&theme=dark&hide_border=false)<br/>
 
 <!--START_SECTION:waka-->
+![Profile Views](http://img.shields.io/badge/Profile%20Views-41-blue?style=flat)
 
-```txt
-Total Time: 149 hrs 46 mins
+**I Mostly Code in HTML** 
 
-Python       58 hrs 50 mins        █████████▓░░░░░░░░░░░░░░░   39.14 %
-C            31 hrs 21 mins        █████▒░░░░░░░░░░░░░░░░░░░   20.86 %
-CSS          26 hrs 4 mins         ████▒░░░░░░░░░░░░░░░░░░░░   17.34 %
-HTML         14 hrs 30 mins        ██▒░░░░░░░░░░░░░░░░░░░░░░   09.66 %
-JavaScript   8 hrs 13 mins         █▒░░░░░░░░░░░░░░░░░░░░░░░   05.47 %
+```text
+HTML                     4 repos             ███████████░░░░░░░░░░░░░░   44.44 % 
+C++                      3 repos             ████████░░░░░░░░░░░░░░░░░   33.33 % 
+CSS                      1 repo              ███░░░░░░░░░░░░░░░░░░░░░░   11.11 % 
+C                        1 repo              ███░░░░░░░░░░░░░░░░░░░░░░   11.11 % 
 ```
 
+
+
+**Timeline**
+
+![Lines of Code chart](https://raw.githubusercontent.com/Simoo2010/Simoo2010/main/assets/bar_graph.png)
+
+
+ Last Updated on 08/12/2026 17:37:49 UTC
 <!--END_SECTION:waka-->
